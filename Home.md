@@ -8,7 +8,7 @@ This project aims to take samples from a muted trombone and attempt to unmute th
 4. Design an algorithm to take a muted trombone sound sample and unmute it.
 
 ## Current State
-The current model is able to reproduce mostly reproduce lower samples of a trombone within the chromatic scale of the test notes, with the exception of G and Gb where the pitch estimator frequently fails to identify the note. For more complex samples the inaccuracies in the pitch estimation and the low quality of the additive synthesis are easier to notice.
+The current model is able to reproduce mostly reproduce samples of a trombone within the chromatic scale of the test notes, with the exception of G and Gb where the pitch estimator frequently fails to identify the note. For more complex samples the inaccuracies in the pitch estimation and the low quality of the additive synthesis are easier to notice.
 
 ### Challenges
 1. Reliably estimating the fundamental pitch
