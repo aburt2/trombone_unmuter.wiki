@@ -29,6 +29,7 @@ Figure 2: Block diagram of the unmuting algorithm
    - maxIterations: maximum number of iterations MATLAB can use to estimate the model
    - order: order of the model (note higher orders require more time to estimate)
 - saveModel: boolean used to determine if you save the model info as a .mat file
+
 **Outputs** 
 - tromboneInfo: structure containing results of the analysis
    - freqValueRatioInfo: Container, with the ratios between frequency peaks
@@ -56,6 +57,7 @@ Figure 2: Block diagram of the unmuting algorithm
 - outputSound: boolean used to determine if the sound is outputted
 - savePth: save location of the output sound
 - saveSound: boolean used to determine if the sound is saved
+
 **Outputs**
 - unmutedSound: array of the unmuted Sound
 - fs: sampling frequency
