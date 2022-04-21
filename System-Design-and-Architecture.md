@@ -17,3 +17,45 @@ Figure 2 shows the structure of the unmuting algorithm. The unmuted trombone sou
 ![System architecture](https://github.com/aburt2/trombone_unmuter/blob/main/Images/system_architecture.png)
 Figure 2: Block diagram of the unmuting algorithm
 
+### Parameters
+#### analyseSystem Parameters
+**Inputs**
+- audioPath: Path to the parent folder where all your audio where your muted and unmuted audio is stored. Make sure that the muted and unmuted audio are stored in folders names muted and unmuted respectively
+- freqnum: Number of sinusoids you want to add for the additive synthesis
+- threshold: Minimum threshold value for peak detection
+- linModelSpecs: Structure containing information for linear model estimation
+   - estimateLinear: boolean used to determine if linear model is estimated
+   - estimator: type of linear model to estimate (ssestimator, or tfestimator)
+   - maxIterations: maximum number of iterations MATLAB can use to estimate the model
+   - order: order of the model (note higher orders require more time to estimate)
+- saveModel: boolean used to determine if you save the model info as a .mat file
+**Outputs** 
+- tromboneInfo: structure containing results of the analysis
+   - freqValueRatioInfo: Container, with the ratios between frequency peaks
+   - freqValueInfo: Container, with the frequency values of the maximum peaks
+   - freqAmpMap: Container with the amplitude ratios between frequency peaks
+   - freqAmpRatioInfo: Average amplitude ratios between frequency peaks
+   - gain: average gain between unmuted and muted sounds
+- lastThreshold: threshold used for last run of the analyseSystem (used to automatically rerun the analysis if changed)
+- lastFreqNum: freqnum used for last run of the analyseSystem (used to automatically rerun the analysis if changed)
+
+#### unmuteTrombone parameters
+**Inputs**
+- mutedSound: array of a muted trombone sound
+- fs: sampling frequency
+- tromboneInfo: structure containing results of the analysis
+   - freqValueRatioInfo: Container, with the ratios between frequency peaks
+   - freqValueInfo: Container, with the frequency values of the maximum peaks
+   - freqAmpMap: Container with the amplitude ratios between frequency peaks
+   - freqAmpRatioInfo: Average amplitude ratios between frequency peaks
+   - gain: average gain between unmuted and muted sounds
+- clipSize: window size
+- w: clipSizex1 array representing the window
+- olap: overlap between windows as a percentage
+- mix: ratio between muted sound and addative synthesis (mix = 1, means only the muted sound gets outputted)
+- outputSound: boolean used to determine if the sound is outputted
+- savePth: save location of the output sound
+- saveSound: boolean used to determine if the sound is saved
+**Outputs**
+- unmutedSound: array of the unmuted Sound
+- fs: sampling frequency
