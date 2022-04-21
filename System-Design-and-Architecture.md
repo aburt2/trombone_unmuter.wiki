@@ -16,5 +16,4 @@ Figure 2 shows the structure of the unmuting algorithm. The unmuted trombone sou
 
 ![System architecture](https://github.com/aburt2/trombone_unmuter/blob/main/Images/system_architecture.png)
 
-## Results
-The current model is able to reproduce mostly reproduce lower samples of a trombone within the chromatic scale of the test notes, with the exception of G and Gb where the pitch estimator frequently fails to identify the note.
+
