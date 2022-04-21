@@ -15,5 +15,5 @@ MATLAB's system identification toolbox was used to estimate a transfer function 
 Figure 2 shows the structure of the unmuting algorithm. The unmuted trombone sound is passed through either a state space model or a transfer function model in order to emphasise the fundamental frequency. The sample is cut into windows of size N as specified by the user (default is 4096). For each window the fundamental frequency is estimated using MATLAB's pitch function from the Audio Toolbox. The pitch is then used to add the missing frequencies with additive synthesis. The amplitudes of each frequency is determined by the analyseSystem.m function. The average amplitude ratio between frequencies is estimated by averaging the amplitude ratios of each note in a Bb chromatic scale. 
 
 ![System architecture](https://github.com/aburt2/trombone_unmuter/blob/main/Images/system_architecture.png)
-
+Figure 2: Block diagram of the unmuting algorithm
 
